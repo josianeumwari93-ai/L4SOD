@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Life Helper - Dashboard</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body class="dashboard-page">
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+            <h2>Student Life Helper</h2>
+
+            <nav>
+                <a href="#overview" class="active">Dashboard</a>
+                <a href="#profile">My Profile</a>
+            </nav>
+
+            <button id="logoutButton" class="logout-btn">
+                Logout
+            </button>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="dashboard-header">
+                <div>
+                    <h1 id="welcomeTitle">Welcome!</h1>
+                    <p>Your personal learning space.</p>
+                </div>
+            </header>
+
+            <section id="overview" class="dashboard-section">
+                <h2>Dashboard Overview</h2>
+
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <h3>Account Name</h3>
+                        <p id="userName">Loading...</p>
+                    </article>
+
+                    <article class="stat-card">
+                        <h3>Username</h3>
+                        <p id="userUsername">Loading...</p>
+                    </article>
+
+                    <article class="stat-card">
+                        <h3>Account Type</h3>
+                        <p id="userRole">Loading...</p>
+                    </article>
+                </div>
+            </section>
+
+            <section id="profile" class="dashboard-section">
+                <h2>My Profile</h2>
+
+                <div class="profile-card">
+                    <p><strong>Full Name:</strong> <span id="profileName"></span></p>
+                    <p><strong>Email:</strong> <span id="profileEmail"></span></p>
+                    <p><strong>Username:</strong> <span id="profileUsername"></span></p>
+                    <p><strong>Role:</strong> <span id="profileRole"></span></p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="./dashboard.js"></script>
+</body>
+</html>

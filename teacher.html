@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard | Student Life Helper</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./portal.css">
+</head>
+
+<body class="teacher-page">
+
+    <aside class="teacher-sidebar">
+        <h2>Student Life Helper</h2>
+
+        <nav>
+            <a href="#teacherOverview" class="active">Dashboard</a>
+            <a href="#myClasses">My Classes</a>
+            <a href="#assignments">Assignments</a>
+            <a href="#announcements">Announcements</a>
+            <a href="#manageStudents">Manage Students</a>
+            <a href="#teacherProfile">My Profile</a>
+            <a href="./dashboard.html">Student Dashboard</a>
+        </nav>
+
+        <button id="teacherLogoutButton" class="teacher-logout">
+            Logout
+        </button>
+    </aside>
+
+    <main class="teacher-main">
+
+        <section class="teacher-welcome">
+            <h1 id="teacherWelcomeTitle">Welcome, Teacher!</h1>
+            <p>Your teaching workspace.</p>
+        </section>
+
+        <!-- MY DASHBOARDS -->
+        <section class="admin-access">
+            <h2>My Dashboards</h2>
+            <p>Choose a dashboard you want to access.</p>
+
+            <div id="dashboardButtons" class="dashboard-buttons">
+
+                <a href="./teacher.html" class="access-button teacher-button">
+                    <span>👨‍🏫</span>
+                    <strong>Teacher Dashboard</strong>
+                    <small>Manage your classes and assignments</small>
+                </a>
+
+                <a href="./dashboard.html" class="access-button student-button">
+                    <span>🎓</span>
+                    <strong>Student Dashboard</strong>
+                    <small>See what students see</small>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- OVERVIEW -->
+        <section id="teacherOverview">
+            <h2>Dashboard Overview</h2>
+
+            <div class="teacher-info-grid">
+
+                <div class="teacher-info-card">
+                    <h3>Account Name</h3>
+                    <p id="teacherName">Teacher Name</p>
+                </div>
+
+                <div class="teacher-info-card">
+                    <h3>Username</h3>
+                    <p id="teacherUsername">Username</p>
+                </div>
+
+                <div class="teacher-info-card">
+                    <h3>Account Type</h3>
+                    <p id="teacherRole">Teacher</p>
+                </div>
+
+            </div>
+
+            <div class="teacher-info-grid pt-mt">
+
+                <div class="teacher-info-card">
+                    <h3>My Classes</h3>
+                    <p id="teacherClassCount">0</p>
+                </div>
+
+                <div class="teacher-info-card">
+                    <h3>My Students</h3>
+                    <p id="teacherStudentCount">0</p>
+                </div>
+
+                <div class="teacher-info-card">
+                    <h3>Assignments</h3>
+                    <p id="teacherAssignmentCount">0</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- TEACHER TOOLS -->
+        <section id="teacherTools" class="teacher-tools">
+            <h2>Teacher Tools</h2>
+
+            <div class="teacher-tool-card">
+                <h3>My Classes</h3>
+                <p>See the classes assigned to you and the students in each class.</p>
+                <a href="#myClasses" class="pt-tool-link">Open My Classes →</a>
+            </div>
+
+            <div class="teacher-tool-card">
+                <h3>Assignments</h3>
+                <p>Create assignments for your classes and follow their due dates.</p>
+                <a href="#assignments" class="pt-tool-link">Open Assignments →</a>
+            </div>
+
+            <div class="teacher-tool-card">
+                <h3>Announcements</h3>
+                <p>Read the latest messages from the school administration.</p>
+                <a href="#announcements" class="pt-tool-link">Open Announcements →</a>
+            </div>
+        </section>
+
+        <!-- MY CLASSES -->
+        <section id="myClasses">
+            <h2>My Classes</h2>
+
+            <div class="pt-table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Class Name</th>
+                            <th>Description</th>
+                            <th>Teacher</th>
+                            <th>Students</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="myClassesTable">
+                        <tr>
+                            <td colspan="6">Loading classes...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="classRoster" class="pt-card hidden"></div>
+        </section>
+
+        <!-- ASSIGNMENTS -->
+        <section id="assignments">
+            <h2>Assignments</h2>
+
+            <div class="pt-card">
+                <h3>Create New Assignment</h3>
+
+                <p id="assignmentHint" class="pt-hint hidden">
+                    You have no classes yet. Ask the administrator to assign you a class first.
+                </p>
+
+                <form id="assignmentForm" class="pt-form">
+
+                    <div class="pt-field">
+                        <label for="assignmentClass">Class</label>
+                        <select id="assignmentClass" required></select>
+                    </div>
+
+                    <div class="pt-field">
+                        <label for="assignmentTitle">Title</label>
+                        <input type="text" id="assignmentTitle" placeholder="Assignment title" required>
+                    </div>
+
+                    <div class="pt-field">
+                        <label for="assignmentDue">Due Date</label>
+                        <input type="date" id="assignmentDue" required>
+                    </div>
+
+                    <div class="pt-field pt-field-wide">
+                        <label for="assignmentDescription">Description</label>
+                        <textarea id="assignmentDescription" placeholder="What should students do?"></textarea>
+                    </div>
+
+                    <div class="pt-field">
+                        <button type="submit" id="assignmentSubmit" class="pt-btn pt-btn-primary">
+                            Create Assignment
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+
+            <div class="pt-table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Class</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="assignmentsTable">
+                        <tr>
+                            <td colspan="5">Loading assignments...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ANNOUNCEMENTS -->
+        <section id="announcements">
+            <h2>Announcements</h2>
+            <div id="teacherAnnouncements"></div>
+        </section>
+
+        <!-- MANAGE STUDENTS -->
+        <section id="manageStudents" class="manage-students">
+
+            <h2>Manage Students</h2>
+            <p>View and search students registered in Student Life Helper.</p>
+
+            <div class="student-summary-card">
+                <h3>Total Students</h3>
+                <p id="totalStudents">0</p>
+            </div>
+
+            <div class="student-search">
+                <input
+                    type="text"
+                    id="studentSearch"
+                    placeholder="Search by student name or username..."
+                >
+            </div>
+
+            <div class="student-table-container">
+                <table class="student-table">
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Full Name</th>
+                            <th>Username</th>
+                            <th>Email</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="studentsTable">
+                        <tr>
+                            <td colspan="4">Loading students...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- PROFILE -->
+        <section id="teacherProfile">
+            <h2>My Profile</h2>
+
+            <div class="teacher-profile-card">
+                <p><strong>Full Name:</strong> <span id="teacherProfileName"></span></p>
+                <p><strong>Email:</strong> <span id="teacherProfileEmail"></span></p>
+                <p><strong>Username:</strong> <span id="teacherProfileUsername"></span></p>
+                <p><strong>Role:</strong> <span id="teacherProfileRole"></span></p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MESSAGE POPUP -->
+    <div id="ptToast" class="pt-toast"></div>
+
+    <script src="./teacher.js"></script>
+</body>
+</html>

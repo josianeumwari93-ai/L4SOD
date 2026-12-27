@@ -1,0 +1,355 @@
+/* =====================================
+   ADMIN DASHBOARD - EXTRA STYLES
+   This file only ADDS styles for the new admin features.
+   It does not change style.css or any background.
+===================================== */
+
+.am-mt {
+    margin-top: 20px;
+}
+
+/* ---------- Cards and forms ---------- */
+
+.am-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+    margin-bottom: 20px;
+}
+
+.am-card h3 {
+    margin-bottom: 16px;
+    color: #1e40af;
+}
+
+.am-card p.am-hint {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 14px;
+}
+
+.am-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    align-items: end;
+}
+
+.am-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.am-field label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #334155;
+}
+
+.am-field input,
+.am-field select,
+.am-field textarea,
+.am-toolbar input,
+.am-toolbar select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: white;
+    color: #1e293b;
+    outline: none;
+}
+
+.am-field textarea {
+    min-height: 90px;
+    resize: vertical;
+    font-family: inherit;
+}
+
+.am-field input:focus,
+.am-field select:focus,
+.am-field textarea:focus,
+.am-toolbar input:focus,
+.am-toolbar select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.am-field-wide {
+    grid-column: 1 / -1;
+}
+
+.am-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.am-toolbar input {
+    flex: 1;
+    min-width: 220px;
+    max-width: 420px;
+}
+
+.am-toolbar select {
+    width: auto;
+    min-width: 160px;
+}
+
+/* ---------- Buttons ---------- */
+
+.am-btn {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    color: white;
+    transition: 0.3s;
+}
+
+.am-btn-primary {
+    background: #1e40af;
+}
+
+.am-btn-primary:hover {
+    background: #1d4ed8;
+}
+
+.am-btn-secondary {
+    background: #64748b;
+}
+
+.am-btn-secondary:hover {
+    background: #475569;
+}
+
+.am-btn-danger {
+    background: #dc2626;
+}
+
+.am-btn-danger:hover {
+    background: #b91c1c;
+}
+
+.am-btn-sm {
+    padding: 7px 12px;
+    font-size: 13px;
+}
+
+.am-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.am-button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 6px;
+}
+
+/* ---------- Role badges ---------- */
+
+.am-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.am-badge-student {
+    background: #d1fae5;
+    color: #047857;
+}
+
+.am-badge-teacher {
+    background: #ffedd5;
+    color: #c2410c;
+}
+
+.am-badge-admin {
+    background: #e0e7ff;
+    color: #4338ca;
+}
+
+.am-badge-all {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+/* ---------- Announcements ---------- */
+
+.am-announcement {
+    background: white;
+    border-left: 5px solid #1e40af;
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.am-announcement h4 {
+    color: #1e293b;
+    margin-bottom: 6px;
+}
+
+.am-announcement .am-meta {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.am-announcement p {
+    color: #475569;
+    line-height: 1.6;
+    margin-bottom: 12px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.am-empty {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    color: #64748b;
+    text-align: center;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* ---------- Danger zone ---------- */
+
+.am-danger-zone {
+    border: 1px solid #fecaca;
+}
+
+.am-danger-zone h3 {
+    color: #b91c1c;
+}
+
+/* ---------- Modal ---------- */
+
+.am-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.55);
+}
+
+.am-modal {
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+.am-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 22px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.am-modal-header h3 {
+    color: #1e40af;
+}
+
+.am-modal-close {
+    border: none;
+    background: transparent;
+    font-size: 20px;
+    color: #64748b;
+}
+
+.am-modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 22px;
+}
+
+.am-modal-error {
+    color: #dc2626;
+    font-size: 14px;
+    min-height: 18px;
+}
+
+.am-check-list {
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 8px;
+}
+
+.am-check-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.am-check-item:hover {
+    background: #f1f5f9;
+}
+
+/* ---------- Toast message ---------- */
+
+.am-toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 2000;
+    max-width: 340px;
+    padding: 14px 18px;
+    border-radius: 10px;
+    color: white;
+    font-size: 14px;
+    line-height: 1.5;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: 0.3s;
+}
+
+.am-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.am-toast.success {
+    background: #16a34a;
+}
+
+.am-toast.error {
+    background: #dc2626;
+}
+
+@media (max-width: 600px) {
+    .am-toolbar input,
+    .am-toolbar select {
+        max-width: none;
+        width: 100%;
+    }
+
+    .am-toast {
+        left: 15px;
+        right: 15px;
+        max-width: none;
+    }
+}
